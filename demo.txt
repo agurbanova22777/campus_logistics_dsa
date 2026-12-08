@@ -1,0 +1,57 @@
+help
+vehicle add 1 VAN Campus Van A
+vehicle add 2 VAN Campus Van B
+vehicle add 3 EMERGENCY Ambulance
+vehicle add 4 SECURITY Night Patrol
+vehicle list
+student add 101 Aysel Mammadova
+student add 102 Murad Aliyev
+student find 101
+package add 1 5 20 4
+package add 2 12 40 9
+package add 3 3 10 6
+request 1
+request 2
+request 3
+queue
+process
+queue
+undo
+queue
+redo
+history
+emergency 1 MEDICAL 2 300
+emergency 2 FIRE 5 450
+emergency 3 MEDICAL 5 120
+emergencies
+dispatch
+emergencies
+undo
+emergencies
+redo
+student add 101 Duplicate Student
+package add 9 5 20 99
+flyaway
+vehicle status 4 MAINTENANCE
+undo
+undo
+undo
+undo
+undo
+undo
+undo
+undo
+undo
+undo
+undo
+undo
+undo
+undo
+undo
+undo
+undo
+undo
+undo
+history
+log reverse
+exit

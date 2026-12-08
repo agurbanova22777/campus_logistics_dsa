@@ -1,0 +1,186 @@
+
+== ArrayStack (FR-1.2, FR-1.3)
+  PASS  new stack is empty
+  PASS  pop on empty stack throws
+  PASS  peek on empty stack throws
+  PASS  peek returns last pushed
+  PASS  size after 3 pushes
+  PASS  pop order 1 (LIFO)
+  PASS  pop order 2 (LIFO)
+  PASS  pop order 3 (LIFO)
+  PASS  empty again after popping everything
+  PASS  size after 1000 pushes (array growth)
+  PASS  1000 items come back in reverse order
+  PASS  clear empties the stack
+  PASS  stack is usable after clear
+
+== LinkedQueue (FR-3.1)
+  PASS  new queue is empty
+  PASS  dequeue on empty queue throws
+  PASS  peek on empty queue throws
+  PASS  removeLast on empty queue throws
+  PASS  peek shows the front
+  PASS  FIFO 1
+  PASS  FIFO 2
+  PASS  FIFO 3
+  PASS  empty after serving all
+  PASS  queue reusable after emptying
+  PASS  second element after reuse
+  PASS  addFirst puts item at the front
+  PASS  get(1) is the old front
+  PASS  removeLast returns the back item
+  PASS  size after removeLast
+  PASS  removeLast on single element
+  PASS  single-element queue empty after removeLast
+  PASS  enqueue works after removeLast emptied the queue
+  PASS  addFirst on empty queue
+  PASS  get out of range throws
+
+== AuditLog - doubly linked list (FR-5.1)
+  PASS  new log has size 0
+  PASS  first() of empty log is null
+  PASS  last() of empty log is null
+  PASS  toArray of empty log has length 0
+  PASS  size is 5
+  PASS  sequence numbers start at 1
+  PASS  last entry message
+  PASS  forward walk is chronological
+  PASS  backward walk is the exact reverse
+  PASS  get(0) (from head side)
+  PASS  get(1) (from head side)
+  PASS  get(3) (from tail side)
+  PASS  get(4) (from tail side)
+  PASS  get(-1) throws
+  PASS  get(size) throws
+  PASS  count ERROR entries
+  PASS  count DISPATCH entries
+  PASS  toArray returns a copy (log unaffected)
+
+== CommandHistory: undo / redo edge cases
+  PASS  undo on empty stack reports an error
+  PASS  undo on empty stack logs one ERROR entry
+  PASS  redo on empty stack reports an error
+  PASS  redo on empty stack logs a second ERROR entry
+  PASS  3 students stored
+  PASS  two undos leave 1 student
+  PASS  undone student 3 is really gone
+  PASS  undo stack has 1 entry
+  PASS  redo stack has 2 entries
+  PASS  redo brings back student 2
+  PASS  student 3 is still undone
+  PASS  a new command clears the redo stack
+  PASS  redo after a new command is an error
+  PASS  student 3 can no longer be redone
+  PASS  undoing everything empties the student store
+  PASS  undo beyond the beginning is an error
+  PASS  log only ever grows (undo does not delete entries)
+
+== Record commands (students, packages, vehicles)
+  PASS  student names with spaces are kept
+  PASS  duplicate student id is rejected
+  PASS  duplicate did not overwrite the original
+  PASS  duplicate did not enter the undo stack
+  PASS  duplicate was logged as an ERROR
+  PASS  package stored as PENDING
+  PASS  package with priority 11 is rejected
+  PASS  package with weight 0 is rejected
+  PASS  package with a text weight is rejected
+  PASS  rejected packages were not stored
+  PASS  package removed
+  PASS  undo of remove restores the same package
+  PASS  removing an unknown package is an error
+  PASS  duplicate vehicle id rejected
+  PASS  bad vehicle type rejected
+  PASS  2 vehicles registered
+  PASS  status changed
+  PASS  undo restores AVAILABLE
+  PASS  setting the same status is an error
+  PASS  status of unknown vehicle is an error
+  PASS  bad status word is an error
+  PASS  busy vehicle cannot be removed
+  PASS  available vehicle removed
+  PASS  undo of vehicle remove re-adds it
+
+== Routine requests (FIFO) with undo/redo
+  PASS  request for unknown package is an error
+  PASS  process on empty queue is an error
+  PASS  3 packages queued
+  PASS  same package cannot be queued twice
+  PASS  queue still has 3 after the rejected duplicate
+  PASS  queued package cannot be removed
+  PASS  process with no van is an error
+  PASS  failed process left the queue unchanged
+  PASS  failed process left the front package QUEUED
+  PASS  FIFO: package 1 is served first even though 2 has higher priority
+  PASS  a van is now BUSY
+  PASS  2 waiting after one process
+  PASS  undo process: package back at the FRONT
+  PASS  undo process: queue size restored
+  PASS  undo process: package QUEUED again
+  PASS  undo process: both vans AVAILABLE again
+  PASS  redo process serves the same package again
+  PASS  second process serves package 2
+  PASS  no van left for the third package
+  PASS  after a van is freed package 3 is served
+  PASS  queue is empty at the end
+  PASS  undo request removes the most recent one
+  PASS  the earlier request is still there
+  PASS  package 5 is PENDING again
+  PASS  redo request re-queues package 5 at the back
+
+== Emergency commands: priority preemption
+  PASS  dispatch with no emergencies is an error
+  PASS  urgency 6 is rejected
+  PASS  negative distance is rejected
+  PASS  rejected emergency not stored
+  PASS  duplicate emergency id rejected
+  PASS  4 emergencies waiting
+  PASS  a later, more urgent call becomes the root (preemption)
+  PASS  dispatch with no responders is an error
+  PASS  failed dispatch left all 4 events waiting
+  PASS  1st dispatch leaves 3 events
+  PASS  event 3 was the one removed
+  PASS  2nd dispatch: urgency 5 but farther (id 2)
+  PASS  no responder left for the third
+  PASS  undo dispatch puts event 2 back in the heap
+  PASS  undo dispatch frees the responder
+  PASS  event 2 is the root again
+  PASS  redo dispatch removes it again
+  PASS  fallback to a SECURITY vehicle when no EMERGENCY responder is free
+  PASS  identical score: lower id (earlier call) first
+  PASS  undo emergency submit removes it from the heap
+  PASS  redo emergency submit adds it back
+  PASS  routine queue is untouched by an emergency dispatch
+
+== Console (FR-1.1)
+  PASS  blank line gives no output
+  PASS  unknown command gives an error
+  PASS  missing arguments give a usage message
+  PASS  non-numeric id is explained
+  PASS  commands are case-insensitive
+  PASS  extra spaces are tolerated
+  PASS  find of a missing student is not an error
+  PASS  help lists commands
+  PASS  queue on empty queue
+  PASS  emergencies on empty heap
+  PASS  vehicle list on empty roster
+  PASS  history shows stacks
+  PASS  log shows entries
+  PASS  log reverse shows newest first
+  PASS  running before exit
+  PASS  exit stops the loop
+  PASS  read-only commands never change the undo stack
+  PASS  every rejected input is in the audit log as ERROR
+
+== End-to-end scenario through run()
+  PASS  banner printed
+  PASS  script commands were echoed
+  PASS  dispatch output present
+  PASS  loop ended with Goodbye
+  PASS  log contains DISPATCH entries
+  PASS  log contains UNDO and REDO entries
+  PASS  end of input (no exit command) stops cleanly
+
+=====================================
+Passed: 164   Failed: 0
+=====================================
