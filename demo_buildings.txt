@@ -1,0 +1,13 @@
+building add 1 20 30 Library
+building add 2 80 25 Science Lab
+building add 3 50 90 Gym
+building add 4 55 50 Canteen
+building list
+building near 85 20
+building range 2 3
+building area 0 0 60 60
+building remove 4
+building at 55 50
+undo
+building at 55 50
+exit

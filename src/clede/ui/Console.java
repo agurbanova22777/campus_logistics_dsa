@@ -2,9 +2,11 @@ package clede.ui;
 
 import clede.cmd.AddPackageCommand;
 import clede.cmd.AddStudentCommand;
+import clede.cmd.AddBuildingCommand;
 import clede.cmd.AddVehicleCommand;
 import clede.cmd.DispatchEmergencyCommand;
 import clede.cmd.ProcessRequestCommand;
+import clede.cmd.RemoveBuildingCommand;
 import clede.cmd.RemovePackageCommand;
 import clede.cmd.RemoveVehicleCommand;
 import clede.cmd.SetVehicleStatusCommand;
@@ -14,6 +16,7 @@ import clede.core.CampusContext;
 import clede.core.CommandException;
 import clede.ds.AuditEntry;
 import clede.ds.AuditLog;
+import clede.model.Building;
 import clede.model.EmergencyEvent;
 import clede.model.Package;
 import clede.model.Student;
@@ -37,6 +40,9 @@ public class Console {
           + "  vehicle add <id> <VAN|SECURITY|EMERGENCY> <name...>\n"
           + "  vehicle find <id>   vehicle remove <id>   vehicle list\n"
           + "  vehicle status <id> <AVAILABLE|BUSY|MAINTENANCE>\n"
+          + "  building add <id> <x> <y> <name...>   building find <id>   building remove <id>\n"
+          + "  building at <x> <y>                   building near <x> <y>   (closest building)\n"
+          + "  building range <idFrom> <idTo>        building area <x1> <y1> <x2> <y2>   building list\n"
           + "  request <packageId>                   put a package in the routine FIFO queue\n"
           + "  process                               serve the front of the routine queue with a van\n"
           + "  queue                                 show the routine queue\n"
@@ -105,6 +111,7 @@ public class Console {
             case "student":     return student(t);
             case "package":     return pkg(t);
             case "vehicle":     return vehicle(t);
+            case "building":    return building(t);
             case "request":
                 need(t, 2, "request <packageId>");
                 return ctx.history.run(new SubmitRequestCommand(ctx, num(t[1], "packageId")));
@@ -195,6 +202,59 @@ public class Console {
             default:
                 throw new CommandException("Unknown vehicle sub-command '" + t[1] + "'");
         }
+    }
+
+    private String building(String[] t) throws CommandException {
+        need(t, 2, "building add|find|remove|at|near|range|area|list ...");
+        switch (t[1].toLowerCase()) {
+            case "add":
+                need(t, 6, "building add <id> <x> <y> <name...>");
+                return ctx.history.run(new AddBuildingCommand(ctx, num(t[2], "id"), num(t[3], "x"),
+                        num(t[4], "y"), join(t, 5)));
+            case "remove":
+                need(t, 3, "building remove <id>");
+                return ctx.history.run(new RemoveBuildingCommand(ctx, num(t[2], "id")));
+            case "find": {
+                need(t, 3, "building find <id>");
+                int id = num(t[2], "id");
+                Building b = ctx.buildings.get(id);
+                return b == null ? "No building with id " + id : b.toString();
+            }
+            case "at": {
+                need(t, 4, "building at <x> <y>");
+                int x = num(t[2], "x"), y = num(t[3], "y");
+                Building b = ctx.buildings.findAt(x, y);
+                return b == null ? "No building at (" + x + "," + y + ")" : b.toString();
+            }
+            case "near": {
+                need(t, 4, "building near <x> <y>");
+                Building b = ctx.buildings.nearest(num(t[2], "x"), num(t[3], "y"));
+                return b == null ? "No buildings registered." : "Nearest: " + b;
+            }
+            case "range":
+                need(t, 4, "building range <idFrom> <idTo>");
+                return showBuildings("Buildings with ID " + t[2] + ".." + t[3],
+                        ctx.buildings.rangeById(num(t[2], "idFrom"), num(t[3], "idTo")));
+            case "area":
+                need(t, 6, "building area <x1> <y1> <x2> <y2>");
+                return showBuildings("Buildings inside (" + t[2] + "," + t[3] + ")-(" + t[4] + "," + t[5] + ")",
+                        ctx.buildings.rangeByArea(num(t[2], "x1"), num(t[3], "y1"), num(t[4], "x2"), num(t[5], "y2")));
+            case "list":
+                return showBuildings("All buildings", ctx.buildings.toArray());
+            default:
+                throw new CommandException("Unknown building sub-command '" + t[1] + "'");
+        }
+    }
+
+    private String showBuildings(String title, Building[] found) {
+        if (found.length == 0) {
+            return title + ": none found.";
+        }
+        StringBuilder sb = new StringBuilder(title + " (" + found.length + "):");
+        for (int i = 0; i < found.length; i++) {
+            sb.append("\n  ").append(found[i]);
+        }
+        return sb.toString();
     }
 
     // ------------------------------------------------------------------ displays

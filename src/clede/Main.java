@@ -11,6 +11,8 @@ import clede.ui.Console;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import clede.list.VehicleLinkedList;
+import clede.tree.AvlStore;
 
 /**
  * Program entry point (Aydan Gurbanova: "main program connecting everything").
@@ -29,9 +31,9 @@ public class Main {
         boolean echo = args.length > 0 && args[0].equals("--echo");
 
         CampusContext ctx = new CampusContext(
-                new ArrayIdStore<Student>(),        // Ikram Hasanli: BST / AVL of students
-                new ArrayIdStore<Package>(),        // Ikram Hasanli: BST / AVL of packages
-                new ListVehicleRoster(),            // Ikram Hasanli: linked-list vehicle roster
+                new AvlStore<Student>(),        // Ikram Hasanli: BST / AVL of students
+                new AvlStore<Package>(),        // Ikram Hasanli: BST / AVL of packages
+                new VehicleLinkedList(),            // Ikram Hasanli: linked-list vehicle roster
                 new LinkedQueue<Package>(),         // Aydan Gurbanova: FIFO queue (this module)
                 new ArrayEmergencyQueue());         // Nargiz Aliyeva: heap priority queue
 

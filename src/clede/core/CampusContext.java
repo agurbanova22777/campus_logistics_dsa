@@ -7,6 +7,7 @@ import clede.ds.AuditLog;
 import clede.ds.LinkedQueue;
 import clede.model.Package;
 import clede.model.Student;
+import clede.tree.BuildingIndex;
 
 /**
  * Holds every shared structure of the running system. Teammates' modules are plugged in
@@ -21,6 +22,8 @@ public class CampusContext {
     public final EmergencyQueue emergencies;
     public final AuditLog log;
     public final CommandHistory history;
+    public final BuildingIndex buildings = new BuildingIndex();
+    
 
     public CampusContext(IdStore<Student> students, IdStore<Package> packages, VehicleRoster vehicles,
                          LinkedQueue<Package> routineQueue, EmergencyQueue emergencies) {
