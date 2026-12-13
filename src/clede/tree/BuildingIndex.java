@@ -108,18 +108,6 @@ public class BuildingIndex {
         return byId.get(id); 
     }
 
-    public Building findAt(int x, int y) {
-        KdNode node = kdRoot;
-        int depth = 0;
-        while (node != null) {
-            if (node.b.getX() == x && node.b.getY() == y) return node.b;
-            int value = depth % 2 == 0 ? x : y;
-            node = value < coord(node.b, depth) ? node.left : node.right;
-            depth++;
-        }
-        return null;
-    }
-
     public boolean contains(int id) { 
         return byId.containsKey(id); 
     }

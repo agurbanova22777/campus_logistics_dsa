@@ -18,7 +18,8 @@ import clede.model.Building;
 import clede.model.Package;
 import clede.model.Student;
 import clede.model.Vehicle;
-import clede.stub.ArrayEmergencyQueue;
+import clede.ds.EmergencyHeap;
+import clede.model.RoutineRequest;
 import clede.tree.AvlStore;
 import clede.tree.BstStore;
 import clede.tree.BuildingIndex;
@@ -233,7 +234,7 @@ public class TreeListTests {
         IdStore<Student> students = useAvl ? new AvlStore<Student>() : new BstStore<Student>();
         IdStore<Package> packages = useAvl ? new AvlStore<Package>() : new BstStore<Package>();
         return new CampusContext(students, packages, new VehicleLinkedList(),
-                new LinkedQueue<Package>(), new ArrayEmergencyQueue());
+                new LinkedQueue<RoutineRequest>(), new EmergencyHeap());
     }
 
     static void testIntegrationWithCommands() {
