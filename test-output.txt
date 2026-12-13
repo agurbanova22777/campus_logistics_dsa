@@ -1,3 +1,5 @@
+Build OK
+######## AllTests (core module + integration) ########
 
 == ArrayStack (FR-1.2, FR-1.3)
   PASS  new stack is empty
@@ -172,6 +174,38 @@
   PASS  read-only commands never change the undo stack
   PASS  every rejected input is in the audit log as ERROR
 
+== Building commands (FR-2.3) through the console
+  PASS  near on an empty index
+  PASS  at on an empty index
+  PASS  list on an empty index
+  PASS  add building 1
+  PASS  4 buildings stored
+  PASS  names with spaces are kept
+  PASS  at finds the exact position
+  PASS  at on an empty position
+  PASS  duplicate id rejected
+  PASS  occupied position rejected
+  PASS  rejected buildings were not stored
+  PASS  rejected adds did not enter the undo stack
+  PASS  negative coordinates are accepted
+  PASS  non-numeric coordinate rejected
+  PASS  missing arguments give usage
+  PASS  unknown sub-command rejected
+  PASS  near returns the closest building
+  PASS  range by id includes both ends
+  PASS  range by id excludes others
+  PASS  range with reversed ends gives the same result
+  PASS  area search finds buildings inside
+  PASS  area search excludes buildings outside
+  PASS  area with swapped corners gives the same result
+  PASS  area with nothing inside
+  PASS  removed building is gone from the position index
+  PASS  removing an unknown building is an error
+  PASS  undo of remove brings the building back (id and position)
+  PASS  redo removes it again
+  PASS  undo of add frees the position
+  PASS  id tree stays balanced
+
 == End-to-end scenario through run()
   PASS  banner printed
   PASS  script commands were echoed
@@ -182,5 +216,138 @@
   PASS  end of input (no exit command) stops cleanly
 
 =====================================
-Passed: 164   Failed: 0
+Passed: 194   Failed: 0
+=====================================
+
+######## TreeListTests (BST/AVL, vehicle list, building index) ########
+
+== BstStore and AvlStore (FR-2.1)
+  PASS  BST: starts empty
+  PASS  BST: missing lookup is null
+  PASS  BST: missing removal is null
+  PASS  BST: inserts new id
+  PASS  BST: rejects duplicate id
+  PASS  BST: duplicate does not overwrite
+  PASS  BST: size after inserts
+  PASS  BST: finds stored leaf
+  PASS  BST: removes leaf
+  PASS  BST: removes node with one child
+  PASS  subtree survives one-child removal
+  PASS  BST: removes node with two children
+  PASS  BST: removes root
+  PASS  BST: remaining values are reachable
+  PASS  BST: absent removal returns null
+  PASS  BST: removed id can be reinserted
+  PASS  BST: reinserted value
+  PASS  AVL: starts empty
+  PASS  AVL: missing lookup is null
+  PASS  AVL: missing removal is null
+  PASS  AVL: inserts new id
+  PASS  AVL: rejects duplicate id
+  PASS  AVL: duplicate does not overwrite
+  PASS  AVL: size after inserts
+  PASS  AVL: finds stored leaf
+  PASS  AVL: removes leaf
+  PASS  AVL: removes node with one child
+  PASS  subtree survives one-child removal
+  PASS  AVL: removes node with two children
+  PASS  AVL: removes root
+  PASS  AVL: remaining values are reachable
+  PASS  AVL: absent removal returns null
+  PASS  AVL: removed id can be reinserted
+  PASS  AVL: reinserted value
+  PASS  AVL remains balanced after contract test
+  PASS  BST keys are in ascending order
+  PASS  BST ordering rule is valid
+  PASS  BST textbook tree height
+  PASS  BST remains valid after removals
+  PASS  BST size after removals
+  PASS  all four AVL rotation cases produce height 2
+  PASS  all four rotation cases remain valid
+  PASS  AVL range 4..9 returns six values
+  PASS  AVL range result is ascending and exact
+  PASS  empty AVL range
+  PASS  reversed AVL range
+  PASS  sorted inserts degenerate a plain BST
+  PASS  AVL remains logarithmic for sorted inserts
+  PASS  AVL is valid after sorted inserts
+
+== VehicleLinkedList (FR-2.2)
+  PASS  new roster is empty
+  PASS  find on empty roster is null
+  PASS  remove on empty roster is null
+  PASS  no available van in empty roster
+  PASS  adds four vehicles
+  PASS  duplicate vehicle id rejected
+  PASS  roster size is four
+  PASS  find returns the same object
+  PASS  forward traversal preserves insertion order
+  PASS  backward traversal reverses insertion order
+  PASS  oldest available van is selected
+  PASS  busy van is skipped
+  PASS  maintenance van is skipped
+  PASS  other vehicle types remain available
+  PASS  counts busy vans
+  PASS  middle removal returns vehicle
+  PASS  list remains linked after middle removal
+  PASS  head removal works
+  PASS  tail removal works
+  PASS  last removal empties list
+  PASS  roster can be reused
+  PASS  null vehicle is rejected
+
+== BuildingIndex (FR-2.3)
+  PASS  new index is empty
+  PASS  lookup on empty index is null
+  PASS  nearest on empty index is null
+  PASS  remove on empty index is null
+  PASS  six buildings added
+  PASS  duplicate id rejected
+  PASS  duplicate position rejected
+  PASS  lookup by id
+  PASS  lookup by position
+  PASS  id range returns buildings in id order
+  PASS  id range with no match
+  PASS  id range accepts reversed bounds
+  PASS  area query returns buildings inside rectangle
+  PASS  area query accepts reversed corners
+  PASS  area query includes borders
+  PASS  nearest to (24,33) is Administration
+  PASS  nearest to (90,20) is Science Lab
+  PASS  nearest to own coordinates is the same building
+  PASS  toArray is ascending by id
+  PASS  remove deletes from both indexes
+  PASS  position can be reused after removal
+  PASS  id tree remains balanced
+
+== Integration with command / undo / redo layer
+  PASS  BST: students stored
+  PASS  BST: duplicate student rejected
+  PASS  BST: undo removes student
+  PASS  BST: redo restores student
+  PASS  BST: package removed
+  PASS  BST: undo restores package
+  PASS  BST: process uses oldest free van
+  PASS  BST: undo process frees van
+  PASS  BST: maintenance van is skipped
+  PASS  BST: vehicle removed
+  PASS  BST: undo restores vehicle
+  PASS  BST: emergency dispatch uses emergency vehicle
+  PASS  BST: undo dispatch frees responder
+  PASS  AVL: students stored
+  PASS  AVL: duplicate student rejected
+  PASS  AVL: undo removes student
+  PASS  AVL: redo restores student
+  PASS  AVL: package removed
+  PASS  AVL: undo restores package
+  PASS  AVL: process uses oldest free van
+  PASS  AVL: undo process frees van
+  PASS  AVL: maintenance van is skipped
+  PASS  AVL: vehicle removed
+  PASS  AVL: undo restores vehicle
+  PASS  AVL: emergency dispatch uses emergency vehicle
+  PASS  AVL: undo dispatch frees responder
+
+=====================================
+Passed: 119   Failed: 0
 =====================================

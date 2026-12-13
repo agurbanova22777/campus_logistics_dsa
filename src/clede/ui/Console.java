@@ -233,12 +233,14 @@ public class Console {
             }
             case "range":
                 need(t, 4, "building range <idFrom> <idTo>");
-                return showBuildings("Buildings with ID " + t[2] + ".." + t[3],
-                        ctx.buildings.rangeById(num(t[2], "idFrom"), num(t[3], "idTo")));
+                int from = num(t[2], "idFrom"), to = num(t[3], "idTo");
+                return showBuildings("Buildings with ID " + Math.min(from, to) + ".." + Math.max(from, to),
+                        ctx.buildings.rangeById(from, to));
             case "area":
                 need(t, 6, "building area <x1> <y1> <x2> <y2>");
-                return showBuildings("Buildings inside (" + t[2] + "," + t[3] + ")-(" + t[4] + "," + t[5] + ")",
-                        ctx.buildings.rangeByArea(num(t[2], "x1"), num(t[3], "y1"), num(t[4], "x2"), num(t[5], "y2")));
+                int x1 = num(t[2], "x1"), y1 = num(t[3], "y1"), x2 = num(t[4], "x2"), y2 = num(t[5], "y2");
+                return showBuildings("Buildings inside (" + Math.min(x1, x2) + "," + Math.min(y1, y2) + ")-("
+                        + Math.max(x1, x2) + "," + Math.max(y1, y2) + ")", ctx.buildings.rangeByArea(x1, y1, x2, y2));
             case "list":
                 return showBuildings("All buildings", ctx.buildings.toArray());
             default:

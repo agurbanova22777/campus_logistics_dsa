@@ -8,7 +8,9 @@ Requires JDK 11 or newer (tested with JDK 21).
 ./build.sh                  compile everything into ./out
 ./run.sh                    start the interactive console
 ./run.sh --echo < demo.txt  replay the demo script (commands are echoed)
-./test.sh                   run the full test suite (exit code 0 = all passed)
+./test.sh                   rebuild and run BOTH test classes (exit code 0 = all passed)
+./test_trees.sh             only the tree / linked list / building index tests
+./run.sh --echo < demo_buildings.txt   replay the building index demo
 ./make_submission.sh 6      build, test and create Group6-Source.zip
 ```
 (On Windows without a shell: `javac -d out (all .java files under src and test)` then
@@ -18,13 +20,15 @@ Requires JDK 11 or newer (tested with JDK 21).
 ```
 src/clede/model   shared classes: Student, Package, Vehicle, Building, EmergencyEvent
 src/clede/api     contracts for teammates' modules: IdStore, VehicleRoster, EmergencyQueue
+src/clede/tree    Ikram Hasanli: BstStore, AvlStore, BuildingIndex (AVL by id + 2-d tree by position)
+src/clede/list    Ikram Hasanli: VehicleLinkedList
 src/clede/ds      Aydan Gurbanova's structures: ArrayStack, LinkedQueue, AuditLog (doubly linked list)
 src/clede/core    Command interface, CommandHistory (undo/redo), CampusContext
 src/clede/cmd     one class per undoable action (Command pattern)
 src/clede/ui      Console (command line interface)
-src/clede/stub    TEMPORARY stand-ins for Ikram Hasanli / Nargiz Aliyeva modules
+src/clede/stub    stand-ins; only ArrayEmergencyQueue is still used (until Nargiz Aliyeva's heap is merged)
 src/clede/Main    program entry point - the ONLY place that picks stub or real classes
-test/clede/test   AllTests (self-contained test suite, no JUnit needed)
+test/clede/test   AllTests (core + integration) and TreeListTests (trees, list, buildings); no JUnit needed
 ```
 
 ## Console commands
@@ -35,6 +39,9 @@ package find <id>               package remove <id>
 vehicle add <id> <VAN|SECURITY|EMERGENCY> <name...>
 vehicle find|remove <id>        vehicle list
 vehicle status <id> <AVAILABLE|BUSY|MAINTENANCE>
+building add <id> <x> <y> <name...>   building find|remove <id>   building list
+building at <x> <y>             building near <x> <y>
+building range <idFrom> <idTo>  building area <x1> <y1> <x2> <y2>
 request <packageId>             process            queue
 emergency <id> <type> <urgency 1-5> <distance 0-999>
 dispatch                        emergencies
@@ -48,9 +55,11 @@ undo   redo   history           log [reverse]      help   exit
 | Ikram Hasanli | linked-list vehicle roster | `VehicleRoster` |
 | Nargiz Aliyeva | min/max heap of emergencies | `EmergencyQueue` (must order with `EmergencyEvent.moreUrgentThan`) |
 
-Integration = change the three marked lines in `Main.java` (and in `AllTests.newContext()`), nothing else.
-Ikram Hasanli's building index (FR-2.3), Nargiz Aliyeva's scheduling, knapsack and Dijkstra are separate modules
-that can be exposed as extra console commands by adding a `case` in `Console.dispatch()`.
+Status: Ikram Hasanli's modules are integrated (`Main.java` and `AllTests.newContext()` use `AvlStore` and `VehicleLinkedList`;
+the building index lives in `CampusContext` and has its own `building` console commands).
+Still open: Nargiz Aliyeva's heap. When it is merged, change the one marked line in `Main.java` and in
+`AllTests.newContext()` / `TreeListTests.realContext()`. Her scheduling, knapsack and Dijkstra modules can be exposed
+as extra console commands by adding a `case` in `Console.dispatch()`.
 
 ## Assumptions
 * ids are whole numbers; weights in kg, volumes in litres, package priority 1-10.

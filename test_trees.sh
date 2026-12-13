@@ -1,5 +1,4 @@
 #!/bin/sh
-# Runs Person 2's tests (BST/AVL, vehicle list, building index, building console commands).
-rm -rf out && mkdir out
-javac -d out $(find src -name "*.java") test/clede/test/TreeListTests.java
+# Runs only the tree / linked list / building index tests.
+./build.sh || exit 1
 java -cp out clede.test.TreeListTests
