@@ -17,6 +17,15 @@ public class RemoveBuildingCommand implements Command {
     }
 
     public String execute() throws CommandException {
+        if (ctx.graph.hasRoads(id)) throw new CommandException("Remove connected roads first");
+        for (clede.model.Vehicle v : ctx.vehicles.toArray()) {
+            if ((v.getLocation() != null && v.getLocation() == id) ||
+                    (v.routeDestination != null && v.routeDestination == id))
+                throw new CommandException("Building is in use by a vehicle");
+        }
+        for (clede.model.EmergencyEvent e : ctx.emergencies.toArray())
+            if (e.getBuildingId() != null && e.getBuildingId() == id)
+                throw new CommandException("Building is in use by a waiting emergency");
         Building b = ctx.buildings.remove(id);
         if (b == null) {
             throw new CommandException("Building " + id + " not found");

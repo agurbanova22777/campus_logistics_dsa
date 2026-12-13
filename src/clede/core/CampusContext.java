@@ -8,17 +8,20 @@ import clede.ds.LinkedQueue;
 import clede.model.Package;
 import clede.model.Student;
 import clede.tree.BuildingIndex;
+import clede.model.RoutineRequest;
+import clede.algorithm.CampusGraph;
 
 /**
  * Holds every shared structure of the running system. Teammates' modules are plugged in
  * through the constructor (dependency injection), so Main is the only place that chooses
- * which implementation (stub or real) is used.
+ * which concrete implementation is used.
  */
 public class CampusContext {
     public final IdStore<Student> students;
     public final IdStore<Package> packages;
     public final VehicleRoster vehicles;
-    public final LinkedQueue<Package> routineQueue;
+    public final LinkedQueue<RoutineRequest> routineQueue;
+    public final CampusGraph graph = new CampusGraph();
     public final EmergencyQueue emergencies;
     public final AuditLog log;
     public final CommandHistory history;
@@ -26,7 +29,7 @@ public class CampusContext {
     
 
     public CampusContext(IdStore<Student> students, IdStore<Package> packages, VehicleRoster vehicles,
-                         LinkedQueue<Package> routineQueue, EmergencyQueue emergencies) {
+                         LinkedQueue<RoutineRequest> routineQueue, EmergencyQueue emergencies) {
         this.students = students;
         this.packages = packages;
         this.vehicles = vehicles;

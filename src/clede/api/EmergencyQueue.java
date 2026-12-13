@@ -3,7 +3,7 @@ package clede.api;
 import clede.model.EmergencyEvent;
 
 /**
- * Contract for the emergency priority queue (FR-3.2, Person 3: heap).
+ * Contract for the emergency priority queue (FR-3.2, Nargiz Aliyeva: heap).
  * The heap must order events with EmergencyEvent.moreUrgentThan().
  * add returns false if an event with that id is already waiting.
  * poll removes and returns the most urgent event (null if empty); peek only looks at it.

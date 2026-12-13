@@ -1,4 +1,5 @@
 #!/bin/sh
-# Starts CLEDE interactively. Use ./run.sh --echo < demo.txt to replay the demo script.
-[ -d out ] || ./build.sh
+set -eu
+cd "$(dirname "$0")"
+sh ./build.sh
 java -cp out clede.Main "$@"

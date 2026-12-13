@@ -72,6 +72,20 @@ public class VehicleLinkedList implements VehicleRoster {
         }
     }
 
+    /** Restore the original roster order when undoing a removal. */
+    public boolean insertAt(Vehicle vehicle, int index) {
+        if (index < 0 || index > size) throw new IndexOutOfBoundsException("Roster index");
+        if (index == size) return add(vehicle);
+        if (findNode(vehicle.getId()) != null) return false;
+        Node next = head;
+        for (int i = 0; i < index; i++) next = next.next;
+        Node node = new Node(vehicle);
+        node.next = next; node.prev = next.prev;
+        if (next.prev == null) head = node; else next.prev.next = node;
+        next.prev = node; size++;
+        return true;
+    }
+
     private Node findNode(int id) {
         for (Node cur = head; cur != null; cur = cur.next) {
             if (cur.vehicle.getId() == id) {

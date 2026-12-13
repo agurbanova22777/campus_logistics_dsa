@@ -1,8 +1,10 @@
 #!/bin/sh
-# Usage: ./make_submission.sh 6      ->  creates Group6-Source.zip
-if [ -z "$1" ]; then echo "Usage: ./make_submission.sh <group number>"; exit 1; fi
-NAME="Group$1-Source.zip"
-./build.sh && ./test.sh > test-output.txt && echo "Tests passed, output saved to test-output.txt"
-rm -f "$NAME"
-zip -r "$NAME" src test build.sh run.sh test.sh test_trees.sh make_submission.sh README.md demo.txt demo_buildings.txt test-output.txt
-echo "Created $NAME"
+set -eu
+cd "$(dirname "$0")"
+case "${1:-}" in ''|*[!0-9]*) echo "Usage: sh make_submission.sh <group number>"; exit 1;; esac
+sh ./test.sh > test-output.txt
+name="Group$1-Source.zip"
+# Recreate the archive so removed source files cannot remain inside an older ZIP.
+if [ -f "$name" ]; then rm -- "$name"; fi
+zip -r "$name" src test build.sh run.sh test.sh test_trees.sh build.ps1 run.ps1 test.ps1 make_submission.ps1 make_submission.sh README.md demo.txt demo_buildings.txt demo_algorithms.txt test-output.txt
+echo "Created $name"

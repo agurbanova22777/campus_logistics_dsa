@@ -52,6 +52,7 @@ public class CommandHistory {
         try {
             c.execute();
         } catch (CommandException e) {
+            redoStack.push(c);
             log.append(AuditLog.Type.ERROR, "REDO " + c.describe() + " failed: " + e.getMessage());
             return "ERROR: cannot redo - " + e.getMessage();
         }

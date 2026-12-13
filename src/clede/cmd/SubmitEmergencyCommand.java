@@ -12,11 +12,17 @@ public class SubmitEmergencyCommand implements Command {
     private final EmergencyEvent event;
 
     public SubmitEmergencyCommand(CampusContext ctx, int id, String type, int urgency, int distance) {
+        this(ctx, id, type, urgency, distance, null);
+    }
+
+    public SubmitEmergencyCommand(CampusContext ctx, int id, String type, int urgency, int distance, Integer building) {
         this.ctx = ctx;
-        this.event = new EmergencyEvent(id, type, urgency, distance);
+        this.event = new EmergencyEvent(id, type, urgency, distance, building);
     }
 
     public String execute() throws CommandException {
+        if (event.getBuildingId() != null && !ctx.buildings.contains(event.getBuildingId()))
+            throw new CommandException("Unknown emergency building");
         if (!ctx.emergencies.add(event)) {
             throw new CommandException("Emergency " + event.getId() + " already exists");
         }

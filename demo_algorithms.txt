@@ -1,0 +1,29 @@
+building add 10 0 0 Depot
+building add 20 10 0 Library
+building add 30 20 0 Clinic
+road set 10 20 2
+road set 20 30 3
+road set 10 30 9
+vehicle add 1 EMERGENCY Ambulance
+vehicle location 1 10
+emergency 1 FIRE 5 10 30
+dispatch
+route 10 30
+road block 20 30
+reroute 1
+road open 20 30
+reroute 1
+vehicle status 1 AVAILABLE
+vehicle add 2 VAN Delivery
+vehicle capacity 2 5 5
+package add 1 4 4 7
+package add 2 3 2 6
+package add 3 2 3 5
+load 2 1 2 3
+vehicle status 2 AVAILABLE
+window 2 1 480 600
+window 2 2 480 520
+window 2 3 520 560
+window 2 4 560 600
+schedule 2
+exit

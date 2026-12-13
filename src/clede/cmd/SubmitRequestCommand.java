@@ -5,6 +5,7 @@ import clede.core.Command;
 import clede.core.CommandException;
 import clede.ds.AuditLog;
 import clede.model.Package;
+import clede.model.RoutineRequest;
 
 /** request <packageId>  - puts a PENDING package at the back of the routine FIFO queue (FR-3.1). */
 public class SubmitRequestCommand implements Command {
@@ -24,7 +25,7 @@ public class SubmitRequestCommand implements Command {
             throw new CommandException("Package " + packageId + " is already " + p.getStatus());
         }
         pkg = p;
-        ctx.routineQueue.enqueue(pkg);
+        ctx.routineQueue.enqueue(new RoutineRequest(pkg));
         pkg.setStatus(Package.Status.QUEUED);
         return "Package " + packageId + " queued (position " + ctx.routineQueue.size() + ")";
     }

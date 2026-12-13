@@ -1,6 +1,7 @@
 #!/bin/sh
-# Compiles everything (source + tests) into ./out
-set -e
-rm -rf out && mkdir out
-javac -d out $(find src test -name "*.java")
+set -eu
+cd "$(dirname "$0")"
+mkdir -p out
+find src test -name '*.java' > out/sources.txt
+javac -encoding UTF-8 -Xlint:all -d out @out/sources.txt
 echo "Build OK"

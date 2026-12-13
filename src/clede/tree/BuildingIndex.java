@@ -108,6 +108,18 @@ public class BuildingIndex {
         return byId.get(id); 
     }
 
+    public Building findAt(int x, int y) {
+        KdNode node = kdRoot;
+        int depth = 0;
+        while (node != null) {
+            if (node.b.getX() == x && node.b.getY() == y) return node.b;
+            int value = depth % 2 == 0 ? x : y;
+            node = value < coord(node.b, depth) ? node.left : node.right;
+            depth++;
+        }
+        return null;
+    }
+
     public boolean contains(int id) { 
         return byId.containsKey(id); 
     }
@@ -181,18 +193,18 @@ public class BuildingIndex {
 
     public Building nearest(int x, int y) {
         Building[] best = new Building[1];
-        long[] bestDist = new long[] { Long.MAX_VALUE };
+        double[] bestDist = new double[] { Double.POSITIVE_INFINITY };
         nearestSearch(kdRoot, 0, x, y, best, bestDist);
         return best[0];
     }
 
-    private void nearestSearch(KdNode node, int depth, int x, int y, Building[] best, long[] bestDist) {
+    private void nearestSearch(KdNode node, int depth, int x, int y, Building[] best, double[] bestDist) {
         if (node == null) {
             return;
         }
         long dx = (long) node.b.getX() - x;
         long dy = (long) node.b.getY() - y;
-        long d = dx * dx + dy * dy;
+        double d = (double) dx * dx + (double) dy * dy;
 
         if (d < bestDist[0] || (d == bestDist[0] && node.b.getId() < best[0].getId())) {
             bestDist[0] = d;
@@ -200,11 +212,11 @@ public class BuildingIndex {
         }
 
         int axis = depth % 2;
-        long diff = (long)(((axis == 0)? x:y) - coordOnAxis(node.b, axis));
+        long diff = (long) (axis == 0 ? x : y) - coordOnAxis(node.b, axis);
         KdNode near = diff < 0 ? node.left : node.right;
         KdNode far = diff < 0 ? node.right : node.left;
         nearestSearch(near, depth + 1, x, y, best, bestDist);
-        if (diff * diff <= bestDist[0]) nearestSearch(far, depth + 1, x, y, best, bestDist);
+        if ((double) diff * diff <= bestDist[0]) nearestSearch(far, depth + 1, x, y, best, bestDist);
     }
 
     public Building[] toArray() { 

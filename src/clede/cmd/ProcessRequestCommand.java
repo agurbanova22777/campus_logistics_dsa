@@ -1,39 +1,39 @@
 package clede.cmd;
 
-import clede.core.CampusContext;
-import clede.core.Command;
-import clede.core.CommandException;
+import clede.core.*;
 import clede.ds.AuditLog;
 import clede.model.Package;
+import clede.model.RoutineRequest;
 import clede.model.Vehicle;
 
-/** process  - serves the FRONT of the routine queue with an available van. */
+/** Processes the front request, preserving FIFO across parcels and service jobs. */
 public class ProcessRequestCommand implements Command {
     private final CampusContext ctx;
-    private Package pkg;
-    private Vehicle van;
-
+    private RoutineRequest request;
+    private Vehicle vehicle;
     public ProcessRequestCommand(CampusContext ctx) { this.ctx = ctx; }
-
     public String execute() throws CommandException {
+        if (!ctx.emergencies.isEmpty()) throw new CommandException("Dispatch waiting emergencies before routine work");
         if (ctx.routineQueue.isEmpty()) throw new CommandException("No routine requests are waiting");
-        Vehicle v = ctx.vehicles.findAvailable(Vehicle.Type.VAN);
-        if (v == null) throw new CommandException("No available van for package " + ctx.routineQueue.peek().getId());
-        // all checks passed: now change state
-        pkg = ctx.routineQueue.dequeue();
-        van = v;
-        pkg.setStatus(Package.Status.IN_TRANSIT);
-        van.setStatus(Vehicle.Status.BUSY);
-        return "Package " + pkg.getId() + " dispatched with van " + van.getId() + " (" + van.getName() + ")";
+        RoutineRequest next = ctx.routineQueue.peek();
+        Vehicle.Type type = next.parcel == null ? Vehicle.Type.SECURITY : Vehicle.Type.VAN;
+        Vehicle chosen = null;
+        for (Vehicle v : ctx.vehicles.toArray()) {
+            if (v.getType() == type && v.getStatus() == Vehicle.Status.AVAILABLE &&
+                    (next.parcel == null || (next.parcel.getWeight() <= v.getWeightCapacity() &&
+                    next.parcel.getVolume() <= v.getVolumeCapacity()))) { chosen = v; break; }
+        }
+        if (chosen == null) throw new CommandException("No available suitable " + type + " for front request");
+        request = ctx.routineQueue.dequeue(); vehicle = chosen;
+        vehicle.activeRoutine = request; vehicle.setStatus(Vehicle.Status.BUSY);
+        if (request.parcel != null) request.parcel.setStatus(Package.Status.IN_TRANSIT);
+        return request.description + " dispatched with " + vehicle.getName() + " (vehicle " + vehicle.getId() + ")";
     }
-
-    /** Put the package back at the FRONT so FIFO order is exactly as before. */
     public void undo() {
-        van.setStatus(Vehicle.Status.AVAILABLE);
-        pkg.setStatus(Package.Status.QUEUED);
-        ctx.routineQueue.addFirst(pkg);
+        vehicle.setStatus(Vehicle.Status.AVAILABLE); vehicle.activeRoutine = null;
+        if (request.parcel != null) request.parcel.setStatus(Package.Status.QUEUED);
+        ctx.routineQueue.addFirst(request);
     }
-
     public String describe() { return "process"; }
     public AuditLog.Type auditType() { return AuditLog.Type.DISPATCH; }
 }

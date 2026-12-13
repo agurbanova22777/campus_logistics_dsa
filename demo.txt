@@ -1,57 +1,57 @@
-help
-vehicle add 1 VAN Campus Van A
-vehicle add 2 VAN Campus Van B
-vehicle add 3 EMERGENCY Ambulance
-vehicle add 4 SECURITY Night Patrol
-vehicle list
 student add 101 Aysel Mammadova
-student add 102 Murad Aliyev
 student find 101
-package add 1 5 20 4
-package add 2 12 40 9
-package add 3 3 10 6
+building add 10 0 0 Depot
+building add 20 10 0 Library
+building add 30 20 0 Clinic
+building range 10 30
+building at 10 0
+road set 10 20 2
+road set 20 30 3
+road set 10 30 9
+vehicle add 1 VAN Campus Van
+vehicle add 2 SECURITY Campus Patrol
+vehicle location 2 10
+vehicle capacity 1 5 5
+package add 1 4 4 7
+package add 2 3 2 6
+package add 3 2 3 5
 request 1
-request 2
-request 3
-queue
 process
-queue
 undo
 queue
+undo
+load 1 1 2 3
+package find 2
+undo
 redo
-history
-emergency 1 MEDICAL 2 300
-emergency 2 FIRE 5 450
-emergency 3 MEDICAL 5 120
+vehicle status 1 AVAILABLE
+window 1 1 480 600
+window 1 2 480 520
+window 1 3 520 560
+window 1 4 560 600
+schedule 1
+service 90 Inspect fire doors
+process
+emergency 1 MEDICAL 3 10 30
+emergency 2 FIRE 5 100 30
 emergencies
 dispatch
-emergencies
+queue
+route 10 30
+road block 20 30
+reroute 2
+vehicle find 2
 undo
-emergencies
 redo
-student add 101 Duplicate Student
-package add 9 5 20 99
-flyaway
-vehicle status 4 MAINTENANCE
-undo
-undo
-undo
-undo
-undo
-undo
-undo
-undo
-undo
-undo
-undo
-undo
-undo
-undo
-undo
-undo
-undo
-undo
-undo
+road block 10 30
+reroute 2
+road open 10 30
+reroute 2
+vehicle status 2 AVAILABLE
+dispatch
+vehicle status 2 AVAILABLE
+process
+vehicle status 2 AVAILABLE
 history
 log reverse
 exit

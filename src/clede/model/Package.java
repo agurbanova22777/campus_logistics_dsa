@@ -8,7 +8,7 @@ package clede.model;
  */
 public class Package {
     /** PENDING = stored only, QUEUED = waiting in the FIFO queue, IN_TRANSIT = loaded on a van. */
-    public enum Status { PENDING, QUEUED, IN_TRANSIT }
+    public enum Status { PENDING, QUEUED, IN_TRANSIT, DELIVERED }
 
     private final int id;
     private final int weight;    // kg
