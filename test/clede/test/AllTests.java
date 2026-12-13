@@ -17,22 +17,9 @@ import clede.ui.Console;
 import java.io.BufferedReader;
 import java.io.StringReader;
 
-import clede.api.IdStore;
-import clede.cmd.AddPackageCommand;
-import clede.cmd.AddStudentCommand;
-import clede.cmd.AddVehicleCommand;
-import clede.cmd.DispatchEmergencyCommand;
-import clede.cmd.ProcessRequestCommand;
-import clede.cmd.RemovePackageCommand;
-import clede.cmd.RemoveVehicleCommand;
-import clede.cmd.SetVehicleStatusCommand;
-import clede.cmd.SubmitEmergencyCommand;
-import clede.cmd.SubmitRequestCommand;
 import clede.list.VehicleLinkedList;
 import clede.model.Building;
 import clede.tree.AvlStore;
-import clede.tree.BstStore;
-import clede.tree.BuildingIndex;
 
 /**
  * Self-contained test suite for Aydan Gurbanova's module and the integration layer.
