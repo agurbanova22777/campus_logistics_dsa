@@ -16,7 +16,6 @@ Install a JDK (Java 11 or newer). The project was verified with Java 17.
 powershell -NoProfile -ExecutionPolicy Bypass -File .\test.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1
 Get-Content demo.txt | java -cp out clede.Main --echo
-powershell -NoProfile -ExecutionPolicy Bypass -File .\make_submission.ps1 -Group 2
 ```
 
 The execution-policy option applies only to that PowerShell process. It does not change the machine's policy.
@@ -28,7 +27,6 @@ If PowerShell is not on PATH, launch Windows PowerShell from the Start menu and 
 sh test.sh
 sh run.sh
 java -cp out clede.Main --echo < demo.txt
-sh make_submission.sh 2
 ```
 
 Both test runners rebuild and run all three suites. The application uses only the JDK.
@@ -105,16 +103,10 @@ The optional building enables Dijkstra routing. Without it, the basic priority-d
 | Knapsack | O(nWV) time and memory | Three-dimensional table supports reconstruction |
 | Dijkstra | O(V^2) time | Matrix uses O(V^2) space; no extra priority queue |
 
-## Verification and source archive
+## Verification
 
 [test-output.txt](test-output.txt) records all three test suites.
 Algorithm tests include exhaustive subset comparisons for knapsack and scheduling, an independent shortest-path oracle,
 blocked/unreachable routes, equal priorities, undo/redo, mixed FIFO and emergency interruption.
 
-The repository contains the runnable source, tests and command demonstrations. The source archive is generated only when needed:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\make_submission.ps1 -Group 2
-```
-
-The archive contains only the Java source, tests, scripts, README, demos and test output. Generated reports, slides, videos, previews and Python media tools are intentionally kept outside the code repository.
+The repository contains only the runnable source, tests and command demonstrations. Generated archives, reports, slides, videos and previews are intentionally kept outside the code repository.
