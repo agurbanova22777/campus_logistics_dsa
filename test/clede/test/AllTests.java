@@ -18,7 +18,6 @@ import java.io.BufferedReader;
 import java.io.StringReader;
 
 import clede.list.VehicleLinkedList;
-import clede.model.Building;
 import clede.tree.AvlStore;
 
 /**
