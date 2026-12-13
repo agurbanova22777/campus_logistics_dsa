@@ -116,6 +116,20 @@ public class BuildingIndex {
         return byId.size(); 
     }
 
+    public Building findAt(int x, int y) {
+        KdNode node = kdRoot;
+        int depth = 0;
+        while (node != null) {
+            if (node.b.getX() == x && node.b.getY() == y) {
+                return node.b;
+            }
+            int target = ((depth % 2) == 0)? x : y;
+            node = (target < coordOnAxis(node.b, depth%2))? node.left:node.right;
+            depth++;
+        }
+        return null;
+    }
+
     public Building[] rangeById(int low, int high) {
         if (low > high) { 
             int t = low; 
