@@ -25,8 +25,8 @@ import clede.tree.BstStore;
 import clede.tree.BuildingIndex;
 
 /**
- * Test suite for Person 2's module: BstStore / AvlStore (FR-2.1),
- * VehicleLinkedList (FR-2.2), and BuildingIndex (FR-2.3).
+ * Test suite for the tree, vehicle-list, and building-index requirements:
+ * BstStore / AvlStore (FR-2.1), VehicleLinkedList (FR-2.2), and BuildingIndex (FR-2.3).
  *
  * Kept as a separate class from AllTests. Run with ./test_trees.sh (this class only) or ./test.sh (both).
  */
