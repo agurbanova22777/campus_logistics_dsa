@@ -12,6 +12,7 @@ public class ArrayStack<T> {
     private int size = 0;
 
     public void push(T item) {
+        // The array grows only when full, so normal pushes are constant time.
         if (size == data.length) {
             grow();
         }

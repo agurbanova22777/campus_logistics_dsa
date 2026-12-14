@@ -28,6 +28,7 @@ public class AuditLog {
     private int size;
 
     public AuditEntry append(Type type, String message) {
+        // Only append at the tail: completed history is never overwritten.
         AuditEntry entry = new AuditEntry(size + 1, CLOCK.format(LocalTime.now()), type, message);
         Node n = new Node(entry);
         if (tail == null) {

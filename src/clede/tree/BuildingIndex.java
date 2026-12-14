@@ -1,6 +1,10 @@
 package clede.tree;
 import clede.model.Building;
 
+/**
+ * Two indexes for buildings: an AVL tree for fast ID lookup/range queries
+ * and a small KD-tree for coordinate lookup, area search, and nearest building.
+ */
 public class BuildingIndex {
     private static class KdNode {
         Building b;

@@ -19,6 +19,7 @@ public class CommandHistory {
     public CommandHistory(AuditLog log) { this.log = log; }
 
     public String run(Command command) {
+        // A successful new command invalidates the old redo branch.
         try {
             String result = command.execute();
             undoStack.push(command);

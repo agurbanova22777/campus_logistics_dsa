@@ -2,7 +2,11 @@ package clede.list;
 import clede.api.VehicleRoster;
 import clede.model.Vehicle;
 
-
+/**
+ * Custom doubly linked vehicle roster.
+ * Head/tail pointers make insertion at the end constant time, while links
+ * allow a vehicle node to be removed without shifting an array.
+ */
 public class VehicleLinkedList implements VehicleRoster {
     private static class Node {
         final Vehicle vehicle;

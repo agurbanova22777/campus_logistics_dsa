@@ -34,6 +34,7 @@ public class LinkedQueue<T> {
 
     /** Remove and return the front element. */
     public T dequeue() {
+        // Removing the head preserves FIFO order and updates tail when empty.
         if (head == null) throw new EmptyStructureException("Queue is empty");
         Node<T> n = head;
         head = n.next;

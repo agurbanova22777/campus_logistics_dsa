@@ -2,6 +2,11 @@ package clede.tree;
 
 import clede.api.IdStore;
 
+/**
+ * Self-balancing AVL tree keyed by entity ID.
+ * After insertion or deletion, rotations keep the height difference between
+ * the left and right subtrees at most one, maintaining O(log n) operations.
+ */
 public class AvlStore<T> implements IdStore<T> {
     private static class Node<T> {
         final int id;
@@ -25,6 +30,7 @@ public class AvlStore<T> implements IdStore<T> {
         if (containsKey(id)) {
             return false;
         }
+        // Recursive insertion is followed by height updates and rotations.
         root = insert(root, id, value);
         size++;
         return true;

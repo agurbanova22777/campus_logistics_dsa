@@ -1,6 +1,11 @@
 package clede.tree;
 import clede.api.IdStore;
 
+/**
+ * Basic binary search tree keyed by the entity ID.
+ * Values smaller than a node ID go left; larger values go right.
+ * This is the simple tree implementation used to compare with AVL storage.
+ */
 public class BstStore <T> implements IdStore<T> {
     private static class Node<T> {
         final int id;
