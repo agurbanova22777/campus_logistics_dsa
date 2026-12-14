@@ -3,7 +3,10 @@ package clede.algorithm;
 import clede.model.Building;
 import clede.model.Route;
 
-/** Small undirected campus map. Zero means no road; block flags preserve reopening weights. */
+/**
+ * Small undirected campus map implemented with an adjacency matrix.
+ * Zero means no road; block flags preserve reopening weights.
+ */
 public class CampusGraph {
     private final int[] ids = new int[100];
     private final int[][] weights = new int[100][100];
@@ -45,7 +48,14 @@ public class CampusGraph {
         return false;
     }
 
-    /** Array-based Dijkstra: O(V squared), with predecessor reconstruction. */
+    /**
+     * Finds the shortest open route with Dijkstra's algorithm.
+     *
+     * Distances start at infinity, the closest unvisited vertex is selected,
+     * and its neighbours are relaxed.  The previous array is then followed
+     * backwards to rebuild the route.  Complexity is O(V squared), which is
+     * suitable for this small fixed-size campus map.
+     */
     public Route shortest(Building[] buildings, int from, int to) {
         int n = buildings.length, start = -1, end = -1;
         for (int i = 0; i < n; i++) {

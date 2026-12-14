@@ -29,6 +29,7 @@ public class LoadVanCommand implements Command {
             if (candidates[i] == null || candidates[i].getStatus() != Package.Status.PENDING)
                 throw new CommandException("Every candidate must be an existing PENDING package");
         }
+        // Knapsack chooses the best valid combination; the FIFO queue is not changed.
         selected = Knapsack.select(candidates, van.getWeightCapacity(), van.getVolumeCapacity());
         if (selected.length == 0) throw new CommandException("No candidate package fits");
         int weight = 0, volume = 0, priority = 0;

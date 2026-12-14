@@ -16,11 +16,13 @@ public class DispatchEmergencyCommand implements Command {
     public DispatchEmergencyCommand(CampusContext ctx) { this.ctx = ctx; }
 
     public String execute() throws CommandException {
+        // Peek first: a failed dispatch must leave the emergency waiting.
         EmergencyEvent next = ctx.emergencies.peek();
         if (next == null) throw new CommandException("No emergencies are waiting");
         Vehicle best = null;
         Route bestRoute = null;
-        // Available ambulance, available security, then interruptible security.
+        // Priority of responders: available emergency, available security,
+        // then a busy security vehicle whose routine task can be interrupted.
         for (int pass = 0; pass < 3 && best == null; pass++) {
             for (Vehicle v : ctx.vehicles.toArray()) {
                 boolean eligible = pass == 0 ? v.getType() == Vehicle.Type.EMERGENCY && v.getStatus() == Vehicle.Status.AVAILABLE
@@ -39,6 +41,7 @@ public class DispatchEmergencyCommand implements Command {
         if (best == null) throw new CommandException("No available reachable responder for emergency " + next.getId());
         responder = best; oldStatus = best.getStatus(); oldRoute = best.route; oldDestination = best.routeDestination;
         interrupted = best.activeRoutine;
+        // Put interrupted routine work at the front so it resumes next.
         if (interrupted != null) ctx.routineQueue.addFirst(interrupted);
         event = ctx.emergencies.poll();
         best.activeRoutine = null; best.activeEmergency = event; best.route = bestRoute;

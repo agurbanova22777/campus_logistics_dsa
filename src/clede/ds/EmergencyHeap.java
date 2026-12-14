@@ -3,7 +3,13 @@ package clede.ds;
 import clede.api.EmergencyQueue;
 import clede.model.EmergencyEvent;
 
-/** Array-based max-heap. Duplicate-ID lookup is linear; heap repair is logarithmic. */
+/**
+ * Array-based max-heap for emergency events.
+ *
+ * The root is always the event that should be served next.  Children are
+ * stored at 2*i+1 and 2*i+2, so no Java collection or node objects are needed.
+ * Duplicate-ID lookup is linear; heap repair is logarithmic.
+ */
 public class EmergencyHeap implements EmergencyQueue {
     private EmergencyEvent[] items = new EmergencyEvent[8];
     private int size;
@@ -16,6 +22,7 @@ public class EmergencyHeap implements EmergencyQueue {
             System.arraycopy(items, 0, bigger, 0, size);
             items = bigger;
         }
+        // Place the new event at the end, then move it toward the root.
         items[size] = event;
         up(size++);
         return true;

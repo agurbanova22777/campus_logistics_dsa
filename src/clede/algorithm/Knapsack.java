@@ -3,7 +3,12 @@ package clede.algorithm;
 import clede.model.Package;
 
 public class Knapsack {
-    /** dp[i][w][v] = best priority using the first i packages at capacities w and v. */
+    /**
+     * Selects the highest-priority 0/1 package combination under two limits.
+     * dp[i][w][v] stores the best priority using the first i packages with
+     * weight capacity w and volume capacity v.  The final backwards pass
+     * reconstructs which packages produced the optimum.
+     */
     public static Package[] select(Package[] packages, int weight, int volume) {
         if (weight < 0 || volume < 0 || weight > 200 || volume > 200 || packages.length > 100)
             throw new IllegalArgumentException("Demo limits: 100 packages and capacities 0..200");
@@ -13,8 +18,10 @@ public class Knapsack {
             Package p = packages[i - 1];
             for (int w = 0; w <= weight; w++) {
                 for (int v = 0; v <= volume; v++) {
+                    // Option 1: do not load this package.
                     dp[i][w][v] = dp[i - 1][w][v];
                     if (p.getWeight() <= w && p.getVolume() <= v) {
+                        // Option 2: load it and use the previous package layer.
                         int take = p.getPriority() + dp[i - 1][w - p.getWeight()][v - p.getVolume()];
                         if (take > dp[i][w][v]) dp[i][w][v] = take;
                     }

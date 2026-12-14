@@ -28,6 +28,7 @@ public class ScheduleCommand implements Command {
             vehicle.windows[oldWindows.length] = window;
             return "Added " + window + " for vehicle " + vehicleId;
         }
+        // A null window means that all collected candidates should be scheduled.
         vehicle.schedule = IntervalScheduler.select(vehicle.windows);
         StringBuilder s = new StringBuilder("Assigned " + vehicle.schedule.length + " windows to vehicle " + vehicleId + " and its driver");
         for (ServiceWindow w : vehicle.schedule) s.append("\n  ").append(w);
